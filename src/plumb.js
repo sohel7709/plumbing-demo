@@ -1,7 +1,7 @@
 import {stage,V,clamp,smoothstep} from "./core.js";
 import {ShaderMaterial,Mesh,CylinderGeometry,TorusGeometry,Group,Color,Shape,ShapeGeometry} from "three";
 window.plumbScene=(canvas,{calm,onReady})=>{
-  const S=stage(canvas,{calm,shadow:8,shift:.2,up:.165,KEY:[[0,V(7,5.6,23),V(.1,2.35,0)],[.18,V(5,3.4,21),V(0,2.1,0)],[.3,V(-3.6,.6,10.6),V(-1.5,-.7,-.6)],[.44,V(-.2,.5,9.8),V(.5,-.6,-.6)],[.57,V(3.6,2.6,10.4),V(1.6,1.05,-.3)],[.7,V(-3.2,5,10.6),V(-1.7,3.25,-.3)],[.84,V(5.6,1.6,14),V(2.2,-.1,-.2)],[1,V(-8,5.4,22.5),V(.1,2.2,0)]]});
+  const S=stage(canvas,{calm,shadow:8,shift:.2,up:.165,KEY:[[0,V(7.7,6.1,25.4),V(.1,2.6,0)],[.18,V(5,3.4,21),V(0,2.1,0)],[.3,V(-3.6,.6,10.6),V(-1.5,-.7,-.6)],[.44,V(-.2,.5,9.8),V(.5,-.6,-.6)],[.57,V(3.6,2.6,10.4),V(1.6,1.05,-.3)],[.7,V(-3.2,5,10.6),V(-1.7,3.25,-.3)],[.84,V(5.6,1.6,14),V(2.2,-.1,-.2)],[1,V(-8,5.4,22.5),V(.1,2.2,0)]]});
   const {M,plaster:pl,box,soft,cyl,ball,pipe,flow,add}=S,house=new Group();S.sc.add(house);
   const cut=M(0x1d4a3d,{roughness:.7}),cop=M(0xd07a40,{roughness:.34,metalness:.55}),dr=M(0x5d6d68,{roughness:.55}),por=M(0xf7f6f2,{roughness:.22}),st=M(0xb9bfbd,{roughness:.25,metalness:.9}),wood=M(0xb98f62,{roughness:.7}),earth=M(0xcfc7b8,{roughness:1}),glass=M(0xaebfbe,{roughness:.1}),W=7.2,D=3,zb=-D/2,zf=D/2;
   // Shell, cut open at the front like an architect's section
