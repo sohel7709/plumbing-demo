@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-wx="clear"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Tallowmere Plumbing (sample website)</title>
+<meta name="description" content="A sample plumbing website by Buildsoft IT Solutions.">
+<meta property="og:title" content="Sample website for plumbing companies"><meta property="og:description" content="A design sample by Buildsoft IT Solutions."><meta property="og:image" content="https://sohel7709.github.io/plumbing-demo/preview.jpg"><meta property="og:url" content="https://sohel7709.github.io/plumbing-demo/">
+<link rel="preload" href="fonts/main.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/main.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ink:#10261f;--soft:#4a5d55;--stone:#d3dcd5;--pale:#f1f4ef;--copper:#1a5442;--slate:#10352b;--line:#10261f26;--panel:#fbfcfa;--rad:10px;
+--snap:cubic-bezier(.2,.9,.3,1);--smooth:cubic-bezier(.22,.8,.24,1);--fast:.16s;--base:.28s;--slow:.7s}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.55 Bricolage,Arial,sans-serif;color:var(--ink);background:var(--pale)}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #d08a3e;outline-offset:3px}
+h1,h2,h3{font-family:Bricolage,Arial,sans-serif;font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.035em}
+h1{font-size:clamp(2.5rem,4.5vw,4.7rem);line-height:1.03}h2{font-size:clamp(2.3rem,4.4vw,4rem);line-height:1.08}h3{font-size:clamp(1.75rem,2.6vw,2.35rem);line-height:1.12}p{margin:0}
+.w{max-width:1320px;margin:0 auto;padding-inline:clamp(20px,4vw,56px)}
+.note{background:var(--slate);color:#dfe5e4;font-size:15px;line-height:1.4;text-align:center;padding:8px 20px}
+.btn{border-radius:var(--rad)!important;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:4px;background:var(--copper);color:#fff;font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform var(--fast) var(--snap),background var(--base)}
+.btn,.row>button{position:relative;overflow:hidden}.btn:hover{background:#0f3d30}.btn:active,.sw:active,.seg label:active,.ch label:active,.nav a.l:active,.x:active{transform:scale(.94)}.btn.pop{animation:pop .45s cubic-bezier(.3,1.7,.5,1)}@keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.035)}100%{transform:none}}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.32;transform:translate(-50%,-50%) scale(0);animation:rip .65s cubic-bezier(.2,.7,.3,1) forwards}@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.sw span,.ch span{transition:transform .3s cubic-bezier(.3,1.7,.5,1),background .2s,color .2s}.sw:has(:checked) span{transform:scale(1.12)}
+.btn.o{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.btn.o:hover{background:#ffffff26}
+/* The stage: one 3D roof from the first screen through every layer */
+.stage{position:relative;height:640vh;--sky1:#eef0ee;--sky2:#c3cac9;transition:color .9s}
+
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--pale)}
+.sky{position:absolute;inset:0;background:radial-gradient(90% 80% at 68% 55%,#fafbf7,#e4ebe4 60%,#c9d5cd)}.sky.b,.sky.c{display:none}
+#roof{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}.live #roof{opacity:1}
+.fall{position:absolute;inset:0 0 0 42%}.live .fall{display:none}
+.nav{position:absolute;inset:0 0 auto;z-index:5}.nav .w{display:flex;align-items:center;gap:32px;height:88px}
+.logo{display:flex;align-items:center;gap:12px;font:400 25px/1 Bricolage,Arial,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px;overflow-wrap:anywhere}.logo svg{width:34px;height:34px;flex:none}
+#vane{transform-origin:20px 14px;animation:vane 7s ease-in-out infinite}@keyframes vane{0%,100%{transform:rotate(-7deg)}40%{transform:rotate(9deg)}65%{transform:rotate(2deg)}}
+.nav a.l{text-decoration:none;font-weight:500;font-size:17px;min-height:44px;display:flex;align-items:center}.nav a.l:hover{text-decoration:underline;text-underline-offset:6px}
+.copy{position:absolute;inset:0;pointer-events:none}.copy>.w{height:100%;position:relative}.copy a,.copy button,.copy label{pointer-events:auto}
+.hero{position:absolute;top:50%;transform:translateY(-46%);width:min(43%,580px);transition:opacity .35s,visibility .35s}
+.hero p{font-size:20px;margin:22px 0 30px;max-width:23em}.cta{display:flex;gap:12px;flex-wrap:wrap}
+.wx{position:absolute;right:clamp(20px,4vw,56px);bottom:34px;display:flex;align-items:center;gap:14px;font-weight:500;font-size:16px;transition:opacity .35s,visibility .35s}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,92px);background:#ffffffd9;color:var(--ink);border-radius:4px;padding:4px;box-shadow:0 0 0 1px #10261f33}
+.seg i{position:absolute;left:4px;top:4px;bottom:4px;width:92px;background:var(--slate);border-radius:3px;transition:transform var(--base) var(--smooth)}
+.seg label{position:relative;display:grid;place-items:center;height:44px;cursor:pointer;transition:color var(--fast),transform var(--fast) var(--snap)}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.seg label:has(:checked){color:#fff}.seg label:has(:focus-visible){outline:3px solid #d08a3e;outline-offset:2px}
+.layers{position:absolute;top:50%;translate:0 -44%;background:var(--panel);color:var(--ink);border-radius:var(--rad);padding:30px 30px 18px!important;width:min(36%,450px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;display:flex;flex-direction:column;justify-content:center;gap:26px;padding-top:70px}
+.stage.in .hero,.stage.in .wx{opacity:0;visibility:hidden}.stage.on .layers{opacity:1;visibility:visible}
+.layers h2{font-size:clamp(1.8rem,2.6vw,2.5rem)}
+.layers ol{list-style:none;margin:0;padding:0;position:relative}.layers li{padding:0 0 0 24px;border-left:2px solid color-mix(in srgb,currentColor 24%,transparent);transition:border-color var(--base)}
+.layers li.on{border-color:#d08a3e}.layers li h3{font:600 20px/1.3 Bricolage,sans-serif;letter-spacing:0;padding:9px 0;opacity:.62;transition:opacity var(--base)}.layers li.on h3{opacity:1}
+.layers li>div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--smooth)}.layers li.on>div{grid-template-rows:1fr}.layers li>div>div{overflow:hidden;min-height:0}.layers li p{padding-bottom:14px;max-width:25em}
+.sws{border:0;margin:0;padding:0 0 12px 6px;display:flex;flex-wrap:wrap;gap:8px 14px}.sws legend{margin-left:-6px;padding:0 0 8px;font-weight:600}
+.sw{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;position:relative;transition:transform var(--fast) var(--snap)}.sw input{position:absolute;opacity:0}.sw span{width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--pale),0 0 0 3px #10261f55}.sw:has(:checked) span{box-shadow:0 0 0 3px #fff,0 0 0 5px #d08a3e}.sw:has(:focus-visible) span{outline:3px solid #d08a3e;outline-offset:5px}
+/* Services */
+.srv{padding-block:clamp(84px,11vw,160px) clamp(80px,10vw,140px)}.srv .top{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:56px}.srv .top p{max-width:28em;color:var(--soft)}
+.sv{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(32px,5vw,84px);align-items:start}
+.pics{position:sticky;top:40px;height:min(660px,82vh);border-radius:4px;overflow:hidden;background:var(--slate)}.pics img{position:absolute;inset:0;filter:saturate(.72) contrast(1.04);clip-path:inset(100% 0 0 0);transform:scale(1.07);transition:clip-path var(--slow) var(--smooth),transform 1.2s var(--smooth)}.pics img.was{clip-path:inset(0);transform:none}.pics img.on{clip-path:inset(0);transform:none;z-index:2}
+.rows{border-bottom:1px solid var(--line)}.row{border-top:1px solid var(--line)}
+.row>button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;text-align:left;background:none;border:0;padding:22px 0;min-height:44px}.row h3{transition:transform var(--base) var(--smooth),color var(--base)}.row>button:hover h3{transform:translateX(10px)}.row.on h3{color:var(--copper)}
+.pl{flex:none;width:22px;height:22px;position:relative}.pl:before,.pl:after{content:"";position:absolute;background:currentColor;inset:10px 0;transition:transform var(--base) var(--smooth)}.pl:after{transform:rotate(90deg)}.row.on .pl:after{transform:none}
+.dr{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--smooth)}.row.on .dr{grid-template-rows:1fr}.dr>div{overflow:hidden;min-height:0}.dr p{max-width:30em;color:var(--soft)}.dr .btn{margin:20px 0 30px}.dr img{display:none}
+/* Roof size */
+.size{background:var(--slate);color:#eef1f0}.size .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,7vw,120px);align-items:center;padding-block:clamp(80px,10vw,150px)}
+.size p{color:#c0cbca;margin-top:18px;max-width:30em}.size fieldset{border:0;padding:0;margin:30px 0 0}.size legend,.size .lb{font-weight:600;padding:0;margin-bottom:12px;display:flex;justify-content:space-between;width:100%}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;display:block}input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#e0a050 var(--f,40%),#ffffff3d var(--f,40%))}input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#ffffff3d}input[type=range]::-moz-range-progress{height:4px;background:#e0a050}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:50%;background:#fff;border:8px solid #e0a050}input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:8px solid #e0a050}
+.size .seg{background:#ffffff14;color:#eef1f0;box-shadow:none;grid-template-columns:repeat(3,1fr)}.size .seg i{width:calc((100% - 8px)/3);background:#eef1f0}.size .seg label:has(:checked){color:var(--ink)}
+.dia{width:100%;height:auto;display:block;overflow:visible}.dia .rf{transition:d .6s var(--smooth)}
+.out{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px;margin-top:20px}.odo{font:400 clamp(4.6rem,9vw,8rem)/1 Bricolage,Arial,sans-serif;letter-spacing:-.03em;display:flex;height:1em;overflow:hidden}.odo span{display:block;transition:transform .7s var(--smooth);width:.6em;text-align:center}.odo b{display:block;height:1em;font-weight:400}.odo em{font-style:normal}.out strong{font:400 1.9rem/1.3 Bricolage,Arial,sans-serif;padding-bottom:.35em}
+.size .btn{margin-top:28px;background:#eef1f0;color:var(--ink)}.size .btn:hover{background:#fff}
+/* Day by day */
+.how{padding-block:clamp(84px,11vw,160px)}.how h2{max-width:13em}.how ol{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.how ol:before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:linear-gradient(90deg,var(--copper) var(--g,0%),#10261f33 var(--g,0%))}
+.how li{padding-right:34px}.how li:before{content:"";display:block;width:28px;height:28px;border-radius:50%;background:var(--pale);border:2px solid #10261f55;position:relative;margin-bottom:26px;transition:background var(--base),border-color var(--base)}.how li.on:before{background:var(--copper);border-color:var(--copper);box-shadow:inset 0 0 0 6px var(--pale)}.how li p{color:var(--soft);margin-top:12px}
+.slot{border-block:1px solid var(--line);padding-block:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.slot p{color:var(--soft);max-width:32em}
+.end{position:relative;color:#fff;min-height:min(820px,96vh);display:flex;align-items:flex-end;overflow:hidden;background:var(--slate);margin-top:clamp(84px,11vw,150px)}.end>img{position:absolute;inset:-6% 0;height:112%;filter:saturate(.8)}.end:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07180fe8 4%,#07180f70 46%,#07180f14 80%)}
+.end .w{position:relative;z-index:2;width:100%;padding-block:80px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}.end h2{font-size:clamp(2.6rem,5.6vw,5.3rem);max-width:10.5em}.end .cta{justify-content:flex-end}
+footer{background:#0b241d;color:#b9c4c3;font-size:16px}footer .w{padding-block:44px;display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between}footer p{max-width:44em}
+.bar{display:none}
+dialog{border:0;padding:0;border-radius:6px;width:min(520px,calc(100vw - 28px));max-height:calc(100dvh - 28px);color:var(--ink);background:#fff;border-top:5px solid var(--copper)}dialog[open]{animation:rise .38s var(--smooth)}@keyframes rise{from{opacity:0;transform:translateY(16px)}}dialog::backdrop{background:#07180fcc}
+dialog form,.ok{padding:26px 28px 28px}dialog h2{font-size:2.1rem;padding-right:44px}dialog label.f,dialog legend{display:block;font-weight:600;margin:18px 0 7px;padding:0}dialog fieldset{border:0;margin:0;padding:0}
+dialog select,dialog input[type=text],dialog input[type=tel]{width:100%;height:52px;border:1.5px solid #10261f77;border-radius:4px;padding:0 14px;background:#fff}
+.x{position:absolute;right:14px;top:16px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1}.ch{display:flex;flex-wrap:wrap;gap:8px}.ch label{position:relative}.ch input{position:absolute;opacity:0;inset:0}.ch span{display:grid;place-items:center;min-height:46px;padding:0 16px;border:1.5px solid #10261f55;border-radius:4px}.ch :checked+span{background:var(--slate);color:#fff;border-color:var(--slate)}.ch :focus-visible+span{outline:3px solid #d08a3e;outline-offset:2px}
+.rn{margin-top:14px;color:var(--soft)}dialog .btn{width:100%;margin-top:24px}.ok p{margin-top:14px}[hidden]{display:none!important}
+.ck{width:64px;height:64px;margin-bottom:16px}.ck circle{fill:var(--slate)}.ck path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;animation:dr .5s .15s both}@keyframes dr{from{stroke-dashoffset:50}}
+@media(max-width:899px){
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}.nav .w{height:68px}.nav a.l,.nav .btn{display:none}.logo{font-size:22px;margin:0}
+.hero{top:auto;bottom:calc(92px + 82px + env(safe-area-inset-bottom));transform:none;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);width:auto}.hero h1{font-size:clamp(2.15rem,9.6vw,3.6rem)}.hero p{font-size:18px;margin:12px 0 0}.hero .cta{display:none}
+.wx{left:20px;right:20px;bottom:calc(90px + env(safe-area-inset-bottom));}.wx>span{display:none}.seg{grid-template-columns:repeat(3,1fr);width:100%}.wx .seg i{width:calc((100% - 8px)/3)}
+.layers{width:auto;left:14px;right:14px;top:auto;translate:none;padding:18px 18px 8px!important;bottom:calc(88px + env(safe-area-inset-bottom));display:block;padding:0}.layers h2{font-size:1.65rem;margin-bottom:12px}.layers li{display:none;padding-left:16px;min-height:150px;margin-bottom:8px}.layers li.on{display:block;animation:rise .35s var(--smooth)}.layers li h3{font-size:21px;padding:0 0 6px}.layers li p{padding-bottom:8px}.sws{gap:4px 10px;padding-left:4px}.sw{gap:6px;font-size:16px}.sw span{width:24px;height:24px}
+.stage{height:560vh}.fall{inset:0 0 40%}
+.srv .top,.sv,.size .w,.slot,.end .w{grid-template-columns:1fr}.srv .top{gap:18px;margin-bottom:36px}.pics{display:none}.dr img{display:block;height:auto;aspect-ratio:4/3;border-radius:4px;margin-bottom:18px;filter:saturate(.72)}
+.how ol{grid-template-columns:1fr;gap:34px;margin-top:44px}.how ol:before{left:13px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--copper) var(--g,0%),#10261f33 var(--g,0%))}.how li{padding:0 0 0 50px;position:relative}.how li:before{position:absolute;left:0;top:2px}
+.slot{gap:16px}.end .cta{justify-content:flex-start}.end .w{padding-block:60px}
+.bar{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1fr 1.5fr;gap:10px;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:var(--slate)}.bar .btn{padding:0 10px}.bar .o{color:#fff}}
+@media(max-width:899px) and (orientation:landscape){.hero{right:52%;bottom:auto;top:50%;transform:translateY(-54%)}.hero h1{font-size:2rem}.hero p{font-size:16px}.wx{left:54%}.layers{right:52%;bottom:80px}.layers h2{display:none}}
+@media(max-height:700px) and (max-width:899px) and (orientation:portrait){.hero p{display:none}.layers h2{display:none}}
+@media(min-width:900px) and (max-height:760px){.layers{gap:14px;padding-top:80px}.layers h2{font-size:2rem}.layers li h3{padding:6px 0;font-size:18px}.layers li p{font-size:17px}.hero h1{font-size:clamp(2.6rem,4.4vw,4.2rem)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
+/*inbar*/.nav .w{position:relative}.nav:before{content:"";position:absolute;inset:0;background:var(--panel);opacity:0;transition:opacity .35s}.stage.in .nav:before{opacity:1}.note{position:relative}.tubs{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 12px}.tubs svg{width:100%;height:auto;display:block}.lv{transition:transform .7s var(--smooth)}.dp{transform-origin:26px 26px;animation:dp 2.6s ease-in infinite}@keyframes dp{0%{transform:scale(0)}35%{transform:scale(1)}60%{transform:translateY(0)}85%,100%{transform:translateY(12px);opacity:0}}.odo span{width:.62em}.odo em{width:.26em;text-align:left;margin-left:-.04em}@media(max-width:899px){.odo{font-size:4.2rem}}
+</style></head><body>
+<main>
+<section class="stage" id="stage"><div class="pin"><div class="sky a"></div><div class="sky b"></div><div class="sky c"></div>
+<div class="fall"><img src="https://images.unsplash.com/photo-1694827893591-af9b80361599?w=1400&q=80" alt=""></div>
+<canvas id="roof" role="img" aria-label="Model of a house cut open to show its water pipes"></canvas>
+<header class="nav"><p class="note" id="note">Sample website by Buildsoft IT Solutions. Tallowmere Plumbing is a made-up company.</p><div class="w"><a class="logo" href="#stage"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9H22Q30 9 30 17V20"/><path d="M5 17H18Q22 17 22 20"/><path d="M19 20H33"/><path class="dp" d="M26 26q4.500 5 0 9-4.500-4 0-9Z" fill="currentColor" stroke-width="1.500"/></svg><span class="nm">Tallowmere Plumbing</span></a><a class="l" href="#services">Services</a><a class="l" href="#size">Drip cost</a><a class="l" href="#how">How it works</a><a class="btn o" href="tel:+15555550148">(555) 555-0148</a></div></header>
+<div class="copy"><div class="w">
+<div class="hero"><h1>We know where every pipe in your house goes</h1><p>Leaks, clogs and water heaters<span class="ct"></span>. Turn on a tap and follow the water.</p><div class="cta"><button class="btn bk" type="button">Book a plumber</button><a class="btn o" href="tel:+15555550148">Call us</a></div></div>
+<div class="wx"><span id="wl">Turn on the</span><div class="seg" role="radiogroup" aria-labelledby="wl"><i></i><label><input type="radio" name="tap" value="shower" checked>Shower</label><label><input type="radio" name="tap" value="sink">Kitchen</label><label><input type="radio" name="tap" value="toilet">Toilet</label></div></div>
+<div class="layers"><h2>Follow the water, and you’ll find the problem</h2><ol>
+<li><h3>Main shutoff</h3><div><div><p>This wheel stops all the water in the house. We show you where yours is before we leave.</p></div></div></li>
+<li><h3>Water heater</h3><div><div><p>Rumbling, rusty water or a cold shower usually starts here. We check the tank before we talk about a new one.</p></div></div></li>
+<li><h3>Kitchen</h3><div><div><p>Slow sink, leaking faucet, disposal that only hums. Most of these are one visit.</p></div></div></li>
+<li><h3>Bathroom</h3><div><div><p>A stain on the ceiling below often comes from the drain, not the shower. We test both.</p></div></div></li>
+<li><h3>Sewer line</h3><div><div><p>When every drain is slow, the trouble is out here. A camera shows us where, so we dig once or not at all.</p></div></div></li></ol></div>
+</div></div></div></section>
+
+<section class="srv w" id="services"><div class="top"><h2>What’s going wrong?</h2><p>Pick the closest one. If water is running where it shouldn’t, turn the main wheel off first, then call.</p></div>
+<div class="sv"><div class="rows" id="rows"></div><div class="pics" id="pics" aria-hidden="true"></div></div></section>
+
+<section class="size" id="size"><div class="w"><div><h2>What does one dripping tap cost you?</h2><p>Count the drips for a minute. It looks like nothing until you add up a year.</p>
+<fieldset><label class="lb" for="ar"><span>Drips in one minute</span><output id="av">30</output></label><input type="range" id="ar" min="5" max="120" step="1" value="30"></fieldset>
+<fieldset><legend>How many taps drip?</legend><div class="seg"><i></i><label><input type="radio" name="pt" value="1" checked>One</label><label><input type="radio" name="pt" value="2">Two</label><label><input type="radio" name="pt" value="3">Three</label></div></fieldset></div>
+<div><div class="tubs" id="tubs" aria-hidden="true"></div><div class="out"><div class="odo" id="odo" role="img"></div><strong>gallons a year</strong></div><p id="bn2"></p><button class="btn bk" type="button" data-roof="1">Get the drip fixed</button></div></div></section>
+
+<section class="how w" id="how"><h2>Four steps, and no surprise on the bill</h2><ol id="steps"><li><h3>You call</h3><p>Tell us what you see. We’ll say what to turn off while you wait.</p></li><li><h3>We look</h3><p>A plumber checks the problem and shows you what’s wrong.</p></li><li><h3>You get a price</h3><p>Written down before any work starts. You decide.</p></li><li><h3>We fix it</h3><p>We test it, clean up, and show you what we changed.</p></li></ol></section>
+<div class="w"><div class="slot"><h3>Your real Google reviews go here</h3><p>We connect this space to your Google profile. It’s empty in this sample because we don’t write fake reviews.</p></div></div>
+
+<section class="end" id="end"><img loading="lazy" src="https://images.unsplash.com/photo-1652662700928-5a4685e87d64?w=2000&q=80" alt="Water pouring from a shower head in the dark"><div class="w"><h2>Water where it should be, and nowhere else</h2><div class="cta"><button class="btn bk" type="button">Book a plumber</button><a class="btn o" href="tel:+15555550148">(555) 555-0148</a></div></div></section>
+</main>
+<footer><div class="w"><p id="foot">Sample website prepared by Buildsoft IT Solutions Pvt Ltd. The company name, phone number, services and process are examples, ready to be replaced with yours. Photos are stock images from Unsplash.</p><a href="https://buildsoftit.com" style="min-height:44px">buildsoftit.com</a></div></footer>
+<div class="bar"><a class="btn o" href="tel:+15555550148">Call</a><button class="btn bk" type="button">Book a plumber</button></div>
+<dialog id="bd" aria-labelledby="bt"><form id="bf"><button class="x" type="button" aria-label="Close">×</button><h2 id="bt">Book a plumber</h2>
+<label class="f" for="bs">What’s going on?</label><select id="bs"></select><p class="rn" id="rn" hidden></p>
+<fieldset><legend>Day</legend><div class="ch" id="days"></div></fieldset>
+<label class="f" for="bn">Your name</label><input id="bn" type="text" autocomplete="off" required><label class="f" for="bp">Phone number</label><input id="bp" type="tel" autocomplete="off" required>
+<button class="btn" type="submit">Request this visit</button></form><div class="ok" hidden><svg class="ck" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M19 33 28 42 45 23"/></svg><h2 tabindex="-1">This is where the booking would be confirmed</h2><p id="sum"></p><p>This is a sample website, so nothing was sent or saved.</p><button class="btn" type="button" id="bc">Close</button></div></dialog>
+<script src="scene.min.js"></script>
+<script>
+const $=(q,n=document)=>n.querySelector(q),$$=(q,n=document)=>[...n.querySelectorAll(q)],calm=matchMedia("(prefers-reduced-motion:reduce)").matches,root=document.documentElement;
+// ?name=Your Company&city=Your Town puts a company's name on the sample
+(()=>{const q=new URLSearchParams(location.search),cl=(k,n)=>(q.get(k)||"").replace(/[^\p{L}\p{N} &'’.,-]/gu,"").trim().slice(0,n),n=cl("name",44),c=cl("city",30);if(c)$(".ct").textContent=" in and around "+c;if(!n)return;$(".nm").textContent=n;document.title=n+" (sample website)";$("#note").textContent=`Sample website by Buildsoft IT Solutions, made to show ${n} an idea. Not the official site.`;$("#foot").textContent=`Sample website prepared by Buildsoft IT Solutions Pvt Ltd. Not affiliated with or approved by ${n}. The phone number, services and process are examples. Photos are stock images from Unsplash.`})();
+// 3D roof
+const st=$("#stage"),lis=$$(".layers li");let S=null,cur=-2;
+try{if(window.plumbScene)S=plumbScene($("#roof"),{calm,onReady:()=>st.classList.add("live")})}catch(e){S=null}
+const onS=()=>{const b=st.getBoundingClientRect(),p=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight)));S&&S.progress(p);st.classList.toggle("in",p>.09);st.classList.toggle("on",p>.2&&(p<.93||innerWidth<900));const k=p<.22?0:Math.min(4,Math.floor((p-.22)/.132));if(k!==cur){cur=k;lis.forEach((l,i)=>l.classList.toggle("on",i===k))}S&&S.layer(p>.13&&p<.97?k:-1);
+const h=$("#steps").getBoundingClientRect(),mob=innerWidth<900,g=mob?(innerHeight*.62-h.top)/h.height:(innerHeight*.86-h.top)/(innerHeight*.5),v=Math.min(1,Math.max(0,g));$("#steps").style.setProperty("--g",v*100+"%");$$("#steps li").forEach((l,i)=>l.classList.toggle("on",v>i/4+.02));
+const e=$("#end"),r=e.getBoundingClientRect();if(!calm&&r.top<innerHeight&&r.bottom>0)$("img",e).style.transform=`translateY(${(r.top/innerHeight*-4).toFixed(2)}%)`};
+addEventListener("scroll",onS,{passive:true});addEventListener("resize",onS);onS();
+$$(".seg").forEach(s=>s.addEventListener("change",()=>{const i=$$("input",s).findIndex(x=>x.checked);$("i",s).style.transform=`translateX(${i*100}%)`}));
+$$("[name=tap]").forEach(i=>i.onchange=()=>S&&S.pick(i.value));
+// Every button answers the tap: a ripple from the finger, then a small spring back
+addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,.row>button");if(!b||calm)return;const q=b.getBoundingClientRect(),d=Math.max(q.width,q.height)*2.2,s=document.createElement("span");s.className="rip";s.style.cssText=`left:${e.clientX-q.left}px;top:${e.clientY-q.top}px;width:${d}px;height:${d}px`;b.append(s);setTimeout(()=>s.remove(),700)});
+addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b||calm)return;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")});
+// Services
+const SV=[["Something is leaking", "Shut the main valve, put a towel down and call. We find where it starts, which is often not where it drips.", "1676210134188-4c05dd172f89", "Hands working on the pipes under a sink"], ["The drain is slow or blocked", "We clear it, then look inside with a camera if it keeps coming back.", "1542013936693-884638332954", "Water splashing from a kitchen faucet"], ["There’s no hot water", "We test the element, burner and thermostat first. Often it’s a part, not a whole new heater.", "1620653713380-7a34b773fef8", "Fitting a pipe on top of a water heater"], ["The pipes are old", "We replace worn lines a section at a time or all at once, and patch the walls we open.", "1694827893591-af9b80361599", "New copper pipes inside a wall"], ["I’m redoing a bathroom", "We move the water and drains to fit the plan, and work around your builder.", "1733426107854-ee00a25d72a7", "Bathroom with a freestanding tub and wood wall"]];
+const U=(i,w)=>`https://images.unsplash.com/photo-${i}?w=${w}&q=80`;
+$("#rows").innerHTML=SV.map((s,i)=>`<div class="row"><button type="button" aria-expanded="false" aria-controls="d${i}"><h3>${s[0]}</h3><span class="pl"></span></button><div class="dr" id="d${i}"><div><img loading="lazy" src="${U(s[2],900)}" alt="${s[3]}"><p>${s[1]}</p><button class="btn bk" type="button" data-s="${s[0]}">Book this</button></div></div></div>`).join("");
+$("#pics").innerHTML=SV.map(s=>`<img loading="lazy" src="${U(s[2],1300)}" alt="">`).join("");
+const rows=$$(".row"),pics=$$("#pics img");let sel=-1;const pick=(i,tog)=>{const off=tog&&sel===i&&innerWidth<900;pics.forEach((p,j)=>{p.classList.toggle("was",j===sel);p.classList.toggle("on",j===i)});rows.forEach((r,j)=>{const o=j===i&&!off;r.classList.toggle("on",o);$("button",r).setAttribute("aria-expanded",o);$(".dr",r).inert=!o});sel=off?-1:i};rows.forEach((r,i)=>$("button",r).onclick=()=>pick(i,1));pick(0);
+const od=$("#odo");let RT="";const roll=(s,l)=>{if(od.dataset.n!=s.length){od.dataset.n=s.length;od.innerHTML=[...s].map(x=>/\d/.test(x)?"<span>"+[..."0123456789"].map(n=>`<b>${n}</b>`).join("")+"</span>":`<em>${x}</em>`).join("");void od.offsetWidth}const d=s.replace(/\D/g,"");$$("span",od).forEach((c,i)=>c.style.transform=`translateY(-${d[i]}em)`);od.setAttribute("aria-label",l)};const TUB="M6 22H94L88 50Q86 58 78 58H22Q14 58 12 50Z",size=()=>{const n=+$("#ar").value,t=+$("[name=pt]:checked").value,g=Math.round(n*t*525600/15140/10)*10,b=g/36;$("#av").textContent=n;$("#ar").style.setProperty("--f",(n-5)/1.15+"%");roll(g.toLocaleString("en-US"),g+" gallons a year");const T=$("#tubs");if(!T.children.length)T.innerHTML=Array.from({length:12},(_,i)=>`<svg viewBox="0 0 100 66"><defs><clipPath id="t${i}"><path d="${TUB}"/></clipPath></defs><g clip-path="url(#t${i})"><rect class="lv" y="22" width="100" height="40" fill="#6cc3b4"/></g><path d="${TUB}M2 22H98" fill="none" stroke="#eef1f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`).join("");const per=Math.max(1,Math.ceil(b/12/5)*5>5||b>12?Math.ceil(b/60)*5:1);$$(".lv",T).forEach((x,i)=>{x.style.transform=`translateY(${(1-Math.min(1,Math.max(0,b/per-i)))*38}px)`;x.style.transitionDelay=i*30+"ms"});$("#bn2").textContent=`That’s about ${Math.round(b).toLocaleString("en-US")} full bathtubs${per>1?`, and each tub in the picture stands for ${per}`:""}. Based on 15,140 drips to a gallon and 36 gallons to a tub.`;RT=`${n} drips a minute from ${t} tap${t>1?"s":""}, about ${g.toLocaleString("en-US")} gallons a year`};
+$("#ar").oninput=size;$$("[name=pt]").forEach(i=>i.addEventListener("change",size));size();
+// Sample booking: nothing leaves the page
+(()=>{const d=$("#bd"),f=$("#bf"),ok=$(".ok",d),days=[];for(let i=1;days.length<4;i++){const x=new Date(Date.now()+i*864e5),t=x.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});if(/Sat|Sun|Dec 25|Jan 1$/.test(t))continue;days.push(t)}
+$("#bs").innerHTML=SV.map(s=>`<option>${s[0]}</option>`).join("")+"<option>Something else</option>";$("#days").innerHTML=days.map((x,i)=>`<label><input type="radio" name="d" value="${x}"${i?"":" checked"}><span>${x}</span></label>`).join("");
+$$(".bk").forEach(b=>b.onclick=()=>{f.hidden=false;ok.hidden=true;if(b.dataset.s)$("#bs").value=b.dataset.s;const r=$("#rn");r.hidden=!b.dataset.roof;r.textContent=b.dataset.roof?RT:"";if(b.dataset.roof)$("#bs").value=SV[0][0];setTimeout(()=>d.showModal(),calm?0:170)});
+$(".x",d).onclick=$("#bc").onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+f.onsubmit=e=>{e.preventDefault();$("#sum").textContent=`${$("#bs").value}. ${new FormData(f).get("d")}.${$("#rn").hidden?"":" "+RT+"."}`;f.reset();f.hidden=true;ok.hidden=false;$("h2",ok).focus()}})();
+</script></body></html>
