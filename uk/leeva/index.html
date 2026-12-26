@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leeva Plumbing &amp; Heating, Ripley, Derbyshire</title>
+<meta name="claude:search" content="A sample website for Leeva, a Derbyshire plumbing and heating company, styled like a premium product launch. A 3D boiler with real copper pipes turns on a studio plinth, followed by a bento grid with review score, a heating problem helper, services in an accordion and a callback form. Studio grey, copper and ink, with a call bar on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:light;--studio:#e9ecee;--white:#fff;--ink:#11191e;--mute:#56656d;--cu:#b8693a;--cu2:#93502a;--teal:#134b55;--line:#d4dade}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.04;letter-spacing:-1.4px;font-weight:800}
+h1{font-size:clamp(40px,6.2vw,84px)}
+h2{font-size:clamp(32px,4.4vw,56px)}
+h3{font-size:22px;letter-spacing:-.4px}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--cu);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:700 17px Onest,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn.cu{background:var(--cu);color:#fff}.btn.cu:hover{background:var(--cu2)}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.ghost{background:rgba(17,25,30,.06);color:var(--ink)}
+.mark{width:40px;height:40px;flex:none}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{display:block;font:800 23px/1 Unbounded,sans-serif;letter-spacing:1px}
+.brand i{display:block;font:600 12px Onest,sans-serif;font-style:normal;color:var(--cu);letter-spacing:.3px;margin-top:4px}
+header{position:sticky;top:0;z-index:30;background:rgba(233,236,238,.88);backdrop-filter:saturate(1.4) blur(14px)}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:74px;gap:16px}
+nav{display:flex;gap:24px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+.hcall{justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.hero{background:radial-gradient(70% 60% at 50% 62%,#fff 0%,var(--studio) 70%);text-align:center;padding:46px 0 0;overflow:hidden}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 16px 6px 6px;font-weight:600;font-size:15px;box-shadow:0 4px 18px rgba(17,25,30,.08)}
+.pill b{background:var(--cu);color:#fff;border-radius:999px;padding:3px 10px}
+.hero h1{margin:22px auto 14px;max-width:13em}
+.hero .tag{font:600 clamp(18px,2vw,22px) Onest,sans-serif;color:var(--mute)}
+.hero .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.stage{position:relative;height:min(64vh,640px);min-height:380px;margin-top:10px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.stage .fb{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.stage.gl .fb{display:none}
+.cap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap}
+.sample{background:var(--ink);color:#cfd8dc;font-size:13px;text-align:center;padding:9px 16px}
+.sample b{color:#fff}
+section{padding:96px 0}
+.head{text-align:center;max-width:36em;margin:0 auto 44px}
+.head p{color:var(--mute);font-size:19px;margin-top:14px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);gap:16px}
+.tile{border-radius:28px;background:var(--studio);padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden;position:relative}
+.tile p{color:var(--mute)}
+.t-score{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fff}
+.t-score .n{font:800 clamp(110px,14vw,190px)/.85 Unbounded,sans-serif;letter-spacing:-6px}
+.t-score .n small{font-size:.28em;letter-spacing:0;color:#9fb0b8}
+.t-score p{color:#b8c6cc}
+.t-score .bars{display:grid;gap:10px}
+.t-score .bar{display:grid;grid-template-columns:130px minmax(0,1fr) 28px;gap:12px;align-items:center;font-size:15px;color:#cfd8dc}
+.t-score .bar i{height:8px;border-radius:4px;background:linear-gradient(90deg,#e7a172,var(--cu))}
+.t-score a{color:#ffbf95;font-weight:700}
+.t-cu{background:var(--cu);color:#fff}.t-cu p{color:#fbe3d4}
+.t-teal{background:var(--teal);color:#fff}.t-teal p{color:#c4dde1}
+.tile .big{font:800 44px/1 Unbounded,sans-serif;letter-spacing:-1px}
+.t-help{grid-column:span 4;background:#fff;border:1.5px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:start}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.opts button{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 16px Onest,sans-serif;color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ans{background:var(--studio);border-radius:20px;padding:24px}
+.ans h3{margin-bottom:8px}
+.ans ul{margin:12px 0 18px;padding-left:20px}
+.gas{font-size:14px;color:var(--mute);margin-top:12px}
+.acc{max-width:860px;margin:0 auto}
+details{border-bottom:1.5px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 4px;font:700 clamp(20px,2.4vw,26px) Onest,sans-serif;letter-spacing:-.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:16px;height:16px;flex:none;border-right:3px solid var(--cu);border-bottom:3px solid var(--cu);transform:rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{color:var(--mute);font-size:18px;padding:0 4px 24px;max-width:40em}
+.areas{background:var(--studio)}
+.ring{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.ring span{background:#fff;border-radius:999px;padding:12px 22px;font-weight:600;box-shadow:0 2px 10px rgba(17,25,30,.05)}
+.ring b{color:var(--cu);margin-right:8px}
+.cb{background:var(--ink);color:#fff;border-radius:36px;padding:clamp(26px,5vw,60px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}
+.cb p{color:#b8c6cc;font-size:18px;margin-top:14px}
+.cb .num{display:block;font:800 clamp(30px,4vw,46px) Unbounded,sans-serif;color:#ffbf95;text-decoration:none;margin-top:26px;letter-spacing:-1px}
+.cb .alt{color:#b8c6cc;margin-top:10px;font-size:16px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px;color:#cfd8dc}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px Onest,sans-serif;padding:13px 16px;min-height:52px;border:1.5px solid #2c3a41;border-radius:16px;background:#1a252b;color:#fff;width:100%}
+textarea{min-height:96px;resize:vertical}
+form .btn{grid-column:1/-1}
+.done{grid-column:1/-1;background:#1a252b;border-left:4px solid var(--cu);border-radius:10px;padding:14px 16px;color:#fff}
+footer{padding:56px 0 120px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:30px;font-size:15px;color:var(--mute)}
+footer .ft{font:800 26px/1.15 Onest,sans-serif;letter-spacing:-.6px;color:var(--ink);margin-top:18px;max-width:14em}
+footer b{color:var(--ink)}
+.mbar{display:none}
+@media(max-width:980px){
+ nav{display:none}
+ header .wrap{grid-template-columns:1fr auto}
+ .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .t-help{grid-column:span 2;grid-template-columns:minmax(0,1fr)}
+ .cb{grid-template-columns:minmax(0,1fr)}
+ footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .brand b{font-size:19px}.brand i{font-size:11px}.mark{width:34px;height:34px}
+ .hcall{padding:0 14px}.hcall .n{display:none}
+ .hero{padding-top:28px}
+ .stage{height:52vh;min-height:330px}
+ section{padding:64px 0}
+ .bento{grid-template-columns:minmax(0,1fr)}
+ .t-score,.t-help{grid-column:auto;grid-row:auto}
+ .t-score .bar{grid-template-columns:110px minmax(0,1fr) 24px}
+ form{grid-template-columns:minmax(0,1fr)}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(233,236,238,.95);backdrop-filter:blur(10px)}
+ .mbar .btn{padding:0 10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="leeva" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#11191e"/><path d="M13 9v14a6 6 0 0 0 6 6h9" fill="none" stroke="#b8693a" stroke-width="5" stroke-linecap="round"/><path d="M27 12c2.6 3.2 4 5.3 4 7.2a4 4 0 0 1-8 0c0-1.9 1.4-4 4-7.2z" fill="#ffbf95"/></symbol>
+</defs></svg>
+<div class="sample"><b>Sample website by Buildsoft</b> for Leeva Plumbing and Heating Ltd. The boiler is a 3D model. Add your Gas Safe number where marked.</div>
+<header>
+ <div class="wrap">
+  <nav aria-label="Main"><a href="#help">Get help</a><a href="#services">Services</a><a href="#areas">Areas</a></nav>
+  <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#leeva"/></svg><span><b>LEEVA</b><i>Plumbing &amp; Heating</i></span></a>
+  <a class="hcall" href="tel:+441773749713">Call<span class="n"> 01773 749713</span></a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:0">
+ <div class="wrap">
+  <span class="pill"><b>10/10</b>394 reviews on Checkatrade</span>
+  <h1>Boilers and heating for Ripley and Amber Valley</h1>
+  <p class="tag">Warm homes across Amber Valley since 2000.</p>
+  <div class="ctas"><a class="btn cu" href="tel:+441773749713">Call 01773 749713</a><a class="btn ghost" href="#help">What's the problem?</a></div>
+ </div>
+ <div class="stage" id="stage"><div class="fb">Loading…</div><span class="cap">Drag to turn</span></div>
+</section>
+
+<section id="help">
+ <div class="wrap">
+  <div class="head"><h2>Why Amber Valley calls Leeva</h2><p>Gas Safe registered, with our own employed engineers on every job.</p></div>
+  <div class="bento">
+   <div class="tile t-score">
+    <div><div class="n">10<small>/10</small></div><p style="margin-top:12px">From 394 reviews on Checkatrade, where we've been a member since April 2017.</p></div>
+    <div class="bars" id="bars"></div>
+    <a href="https://www.checkatrade.com/trades/leevaplumbingandheatingltd">Read our reviews</a>
+   </div>
+   <div class="tile t-cu"><div class="big">2000</div><p>Established in Ripley, and a limited company since 2006.</p></div>
+   <div class="tile"><h3>Gas Safe registered</h3><p>Registration no. (add yours here)</p></div>
+   <div class="tile t-teal"><h3>Our own engineers</h3><p>Every job is done by engineers we employ. No subcontractors.</p></div>
+   <div class="tile"><h3>British-made Baxi boilers</h3><p>With a 7 or 10-year manufacturer's warranty.</p></div>
+   <div class="tile t-help">
+    <div><h2 style="font-size:clamp(28px,3vw,38px)">What's going on with your heating?</h2><p style="margin-top:8px">Pick the closest match.</p><div class="opts" id="opts" role="group" aria-label="Choose your problem"></div></div>
+    <div class="ans" id="ans" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="services" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><h2>What we do</h2><p>Heating, hot water and bathrooms, from one Ripley team.</p></div>
+  <div class="acc" id="acc"></div>
+ </div>
+</section>
+
+<section class="areas" id="areas">
+ <div class="wrap">
+  <div class="head"><h2>Where we work</h2><p>From our unit in Ripley, with recent jobs across these areas.</p></div>
+  <div class="ring" id="ring"></div>
+ </div>
+</section>
+
+<section id="callback">
+ <div class="wrap">
+  <div class="cb">
+   <div>
+    <h2>Ask for a callback</h2>
+    <p>Leave your details and we'll ring you back. No heating or a leak right now? Call us.</p>
+    <a class="num" href="tel:+441773749713">01773 749713</a>
+    <p class="alt">Mobile 07855 867249<br>sales@leevaplumbing.co.uk</p>
+   </div>
+   <form id="cf" novalidate>
+    <label>Your name<input id="c-name" name="name" autocomplete="name"></label>
+    <label>Phone number<input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label>Postcode<input id="c-pc" name="postcode" autocomplete="postal-code"></label>
+    <label>What do you need<select id="c-job" name="job"></select></label>
+    <label class="full">Boiler make or anything else we should know<textarea id="c-notes" name="notes"></textarea></label>
+    <button class="btn cu" type="submit">Request a callback</button>
+    <div class="done" id="cdone" hidden aria-live="polite"></div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#leeva"/></svg><span><b>LEEVA</b><i>Plumbing &amp; Heating</i></span></a><p class="ft">Warm homes across Amber Valley since 2000.</p></div>
+  <div><b>Visit</b><br>Unit 1a Sitwell Business Centre<br>Heage Road, Ripley DE5 3GH<br><br><b>Call</b><br>01773 749713</div>
+  <div><b>Leeva Plumbing and Heating Ltd</b><br>Company no. 05974005<br>Gas Safe no. (add yours here)<br><br>Sample website by Buildsoft. The boiler is a 3D illustration.</div>
+ </div>
+</footer>
+<div class="mbar"><a class="btn cu" href="tel:+441773749713">Call now</a><a class="btn ink" href="#callback">Callback</a></div>
+
+<script>
+{
+const probs=[
+ ["No heating","Often a pressure drop, a faulty part or a boiler lockout. Before you call:",["Check the display for a fault code","Check the pressure gauge reads about 1 to 1.5 bar","Make sure the thermostat is calling for heat"],"Call for a repair"],
+ ["No hot water","Combi boilers can lose hot water through a diverter valve fault or low pressure.",["Note any fault code on the display","Check whether the heating still works"],"Call for a repair"],
+ ["Service due","A yearly service is usually needed to keep a boiler warranty valid, and it catches small faults before winter.",["Have your boiler make and model handy"],"Book a service"],
+ ["New boiler","We fit British-made Baxi boilers with a 7 or 10-year warranty.",["Tell us your current boiler type","Send a photo of it with your callback request"],"Ask for a quote"],
+ ["Landlord CP12","Landlords need a gas safety check every 12 months. We check each gas appliance and issue the certificate.",["Tell us how many gas appliances there are"],"Book a CP12"],
+ ["Bathroom","Bathrooms designed and fitted by our own team.",["Send photos with your callback request"],"Ask for a callback"]
+];
+const opts=document.getElementById('opts'),ans=document.getElementById('ans');
+opts.innerHTML=probs.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${p[0]}</button>`).join('');
+const show=i=>{const [t,d,l,c]=probs[i];ans.innerHTML=`<h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn cu" href="tel:+441773749713">${c}</a><p class="gas">Smell gas? Leave the property and call the National Gas Emergency line on 0800 111 999.</p>`};
+opts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...opts.children].forEach(x=>x.setAttribute('aria-pressed',x===b));show(+b.dataset.i)});show(0);
+document.getElementById('bars').innerHTML=[["Quality of work",10],["Reliability",10],["Communication",10]].map(([n,v])=>`<div class="bar"><span>${n}</span><i></i><b>${v}</b></div>`).join('');
+const svc=[["Boiler installation","New gas and LPG boilers fitted, including British-made Baxi boilers with a 7 or 10-year warranty."],["Boiler repairs and servicing","Breakdowns, repairs and yearly services for boilers and central heating."],["Gas safety checks (CP12)","Landlord gas safety certificates and gas appliance checks."],["Smart thermostats","Smart controls fitted, so you can run your heating from your phone."],["Power flushing","Sludge cleared from radiators and pipes so the whole system heats evenly."],["Unvented hot water","Unvented cylinders fitted, serviced and repaired."],["Gas fires and cookers","Gas fires serviced and installed, and gas cookers connected."],["Bathrooms and plumbing","Bathroom design and fitting, plus leaks, taps, toilets and emergencies."]];
+document.getElementById('acc').innerHTML=svc.map(([t,d],i)=>`<details${i===0?' open':''}><summary>${t}</summary><p>${d}</p></details>`).join('');
+document.getElementById('ring').innerHTML=[["DE5","Ripley, Codnor"],["DE56","Belper, Heage"],["DE55","Alfreton, Somercotes"],["DE7","Heanor, Ilkeston"],["DE6","Ashbourne area"],["NG19","Mansfield"]].map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('');
+document.getElementById('c-job').innerHTML=probs.map(p=>`<option>${p[0]}</option>`).join('');
+const f=document.getElementById('cf'),done=document.getElementById('cdone');
+f.addEventListener('submit',e=>{e.preventDefault();const n=f.elements.name.value.trim(),p=f.elements.phone.value.trim();done.hidden=false;
+ if(!n||!p){done.textContent='Add your name and phone number so we can ring you back.';return}
+ done.textContent=`Thanks, ${n}. This is a sample form, so nothing was sent. On the live site your request reaches the office straight away.`;f.reset()});
+}
+</script>
+<script type="module" src="./js/scene.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
